@@ -39,41 +39,44 @@ BULLET_PIERCE = False
 # ------------------
 
 # ------------------
-# 적 종류별 외형, 체력, 이동 속도(픽셀/프레임), 처치 점수
+# 적 종류별 외형, 체력, 이동 속도(픽셀/프레임), 처치 점수, 피해량
 ENEMY_TYPES = {
     "small": {
         "frame": ("enemy-small.png", (0, 0, 16, 16), 3),  # 48 x 48
         "hp": 20,
-        "speed_min": 4,
-        "speed_max": 4,
+        "speed_min": 3,
+        "speed_max": 3,
         "score": 10,
+        "damage": 1,
     },
     "medium": {
         "frame": ("enemy-medium.png", (0, 0, 32, 16), 2),  # 64 x 32
         "hp": 30,
-        "speed_min": 3,
-        "speed_max": 3,
+        "speed_min": 2,
+        "speed_max": 2,
         "score": 20,
+        "damage": 5,
     },
     "big": {
         "frame": ("enemy-big.png", (3, 2, 26, 30), 2),  # 52 x 60
-        "hp": 50,
-        "speed_min": 2,
-        "speed_max": 2,
+        "hp": 40,
+        "speed_min": 1,
+        "speed_max": 1,
         "score": 30,
+        "damage": 10,
     },
 }
 # ------------------
 ENEMY_SPAWN_MS = 700  # 몇 밀리초마다 적이 하나씩 나타나는가
 # ------------------
-ENEMY_HP_INTERVAL_MS = 60_000  # 실제 플레이 시간 기준 적 체력 증가 주기
-ENEMY_HP_GROWTH_DIVISOR = 8  # 값이 클수록 2차항에 의한 체력 증가가 완만해진다.
+ENEMY_HP_INTERVAL_MS = 15_000  # 실제 플레이 시간 기준 적 체력 증가 주기
+ENEMY_HP_GROWTH_DIVISOR = 0.5  # 값이 클수록 2차항에 의한 체력 증가가 완만해진다.
 # ------------------
 
 # 게임 규칙
-START_LIVES = 100
 # ------------------
-AUGMENT_SCORE = 120  # 증강체 선택에 필요한 점수 간격
+START_LIVES = 40
+AUGMENT_SCORE = 150  # 증강체 선택에 필요한 점수 간격
 # ------------------
 
 # 색 (R, G, B) / 반투명 막 (R, G, B, 투명도)

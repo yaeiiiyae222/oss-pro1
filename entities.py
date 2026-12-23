@@ -192,6 +192,7 @@ class Enemy(pygame.sprite.Sprite):
         self.max_hp = stats["hp"] + bonus_hp
         self.hp = self.max_hp
         self.score = stats["score"]
+        self.damage = stats["damage"]
         # ------------------
 
     def update(self):

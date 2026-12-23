@@ -189,14 +189,14 @@ class Game:
         for enemy in list(self.enemies):
             if self.player.rect.colliderect(enemy.rect) or enemy.rect.top > HEIGHT:
                 enemy.kill()
-                self.lose_life()
+                self.lose_life(enemy.damage)
         # ------------------
 
     # ------------------
-    def lose_life(self):
+    def lose_life(self, damage):
         if self.game_over:
             return
-        self.lives -= 1
+        self.lives = max(0, self.lives - damage)
         self.player.on_damage(self.play_time_ms)
         if self.lives <= 0:
             self.end_game()
