@@ -3,5 +3,5 @@ __pycache__/
 .venv/
 venv/
 env/
-highscore.txt
 .vscode/
+highscore.txt
