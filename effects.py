@@ -18,9 +18,10 @@ def _load_frames(name, size):
     sheet = load_frame(name)
     # 두 시트 모두 정사각형 프레임이 가로 한 줄로 배치되어 있다.
     side = sheet.get_height()
+    frame_count = sheet.get_width() // side  # 오른쪽에 남는 불완전한 칸은 제외한다.
     return tuple(
-        pygame.transform.scale(sheet.subsurface(x, 0, side, side), (size, size))
-        for x in range(0, sheet.get_width(), side)
+        pygame.transform.scale(sheet.subsurface(i * side, 0, side, side), (size, size))
+        for i in range(frame_count)
     )
 
 
@@ -31,6 +32,7 @@ class Effect(pygame.sprite.Sprite):
 
     def __init__(self, center, frames, duration, delay=0):
         super().__init__()
+        frames = frames or (self._blank,)  # 완전한 칸이 하나도 없으면 효과를 표시하지 않는다.
         self.frames = frames
         self.duration = duration
         self.age = -delay
